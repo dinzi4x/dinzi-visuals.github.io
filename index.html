@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DINZI VISUALS — 1.0.0</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+      background: #8fd3ff;
+    }
+
+    body {
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,0.95), transparent 38%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.7), transparent 35%),
+        linear-gradient(135deg, #f6fbff 0%, #c9ecff 35%, #7fc8ff 70%, #56a8ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatBlob 12s ease-in-out infinite alternate;
+    }
+
+    .blob.b1 { width: 320px; height: 320px; background: #00aaff; top: -80px; left: -80px; }
+    .blob.b2 { width: 260px; height: 260px; background: #7b61ff; bottom: -60px; right: -60px; animation-delay: 3s; }
+    .blob.b3 { width: 220px; height: 220px; background: #ffffff; top: 40%; right: 10%; animation-delay: 6s; }
+
+    @keyframes floatBlob {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(30px, -25px) scale(1.12); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-mark {
+      width: 170px;
+      height: 190px;
+      margin-bottom: 6px;
+      animation: logoFloat 4s ease-in-out infinite alternate;
+      filter: drop-shadow(0 6px 14px rgba(0, 90, 200, 0.18));
+    }
+
+    @keyframes logoFloat {
+      from { transform: translateY(0) rotate(0deg); }
+      to   { transform: translateY(-8px) rotate(-1.5deg); }
+    }
+
+    .logo-mark svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    .logo-mark path {
+      fill: none;
+      stroke: url(#logoGrad);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    h1 {
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 0 rgba(255,255,255,0.4);
+    }
+
+    .line-1 {
+      display: block;
+      font-size: clamp(54px, 10vw, 104px);
+      color: #0896d6;
+      font-family: "Arial Black", Impact, sans-serif;
+    }
+
+    .line-2 {
+      display: block;
+      font-size: clamp(54px, 10vw, 104px);
+      color: #1018a8;
+      font-family: "Arial Black", Impact, sans-serif;
+    }
+
+    .version {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #0d6fa8;
+      background: rgba(255,255,255,0.55);
+      border: 2px solid rgba(16,24,168,0.35);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .description {
+      max-width: 520px;
+      color: #0b78b2;
+      font-weight: 800;
+      font-size: clamp(15px, 2.4vw, 19px);
+      line-height: 1.45;
+      margin-bottom: 28px;
+      text-align: center;
+      background: rgba(255,255,255,0.35);
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 2px solid rgba(255,255,255,0.65);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 100, 200, 0.12);
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      width: 100%;
+      min-height: 78px;
+      padding: 18px 22px;
+      border: 4px solid #000;
+      border-radius: 16px;
+      font-size: clamp(26px, 4.5vw, 38px);
+      font-weight: 900;
+      text-decoration: none;
+      color: #000;
+      background: #16a7e0;
+      box-shadow: 0 8px 0 rgba(0,0,0,0.25), 0 14px 30px rgba(0,80,160,0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: #29b7f0;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 0 rgba(0,0,0,0.25), 0 18px 34px rgba(0,80,160,0.3);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 rgba(0,0,0,0.25);
+    }
+
+    .btn.secondary {
+      background: #1018a8;
+      color: #fff;
+      border-color: #000;
+      font-size: clamp(22px, 4vw, 32px);
+    }
+
+    .btn.secondary:hover {
+      background: #1c28d8;
+    }
+
+    .btn small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 520px) {
+      .btn { min-height: 68px; border-width: 3px; }
+      .logo-mark { width: 130px; height: 145px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="wrap">
+    <div class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 200 220">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#27c8ff" />
+            <stop offset="35%" stop-color="#0088ee" />
+            <stop offset="70%" stop-color="#0a35d6" />
+            <stop offset="100%" stop-color="#0611a8" />
+          </linearGradient>
+        </defs>
+
+        <path d="M108 18 L34 172" />
+        <path d="M108 18 L172 166" />
+        <path d="M40 166 L134 146" />
+        <path d="M22 196 L168 178" />
+      </svg>
+    </div>
+
+    <h1>
+      <span class="line-1">DINZI</span>
+      <span class="line-2">VISUALS</span>
+    </h1>
+
+    <div class="version">VERSION 1.0.0</div>
+
+    <p class="description">
+      Official release of <strong>DINZI VISUALS 1.0.0</strong>.
+      Here you can download the launcher with the mod already built in,
+      or the standalone mod file — pick whatever works best for you.
+      Installation info and changelog are inside.
+    </p>
+
+    <div class="buttons">
+      <a class="btn" href="dinzi-launcher-with-mod-1.0.0.zip" download>
+        Download Launcher
+        <small>+ mod included</small>
+      </a>
+
+      <a class="btn secondary" href="dinzi-mod-1.0.0.zip" download>
+        Download Mod
+        <small>mod only</small>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let w, h, particles = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth * devicePixelRatio;
+      h = canvas.height = window.innerHeight * devicePixelRatio;
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+    }
+
+    function createParticles() {
+      const count = Math.floor((window.innerWidth * window.innerHeight) / 18000);
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: (Math.random() * 2.2 + 0.6) * devicePixelRatio,
+          vx: (Math.random() - 0.5) * 0.35 * devicePixelRatio,
+          vy: (Math.random() - 0.5) * 0.35 * devicePixelRatio,
+          alpha: Math.random() * 0.5 + 0.25
+        });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = w;
+        if (p.x > w) p.x = 0;
+        if (p.y < 0) p.y = h;
+        if (p.y > h) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+        ctx.fill();
+      }
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const maxDist = 130 * devicePixelRatio;
+
+          if (dist < maxDist) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(255,255,255,${0.18 * (1 - dist / maxDist)})`;
+            ctx.lineWidth = 1 * devicePixelRatio;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      createParticles();
+    });
+
+    resize();
+    createParticles();
+    draw();
+  </script>
+</body>
+</html>
